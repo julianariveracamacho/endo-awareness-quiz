@@ -194,6 +194,28 @@ function showQuestion() {
 
     errorMessage.textContent = "";
 
+    // Questions 1–5
+
+    answerButtons.hidden = false;
+    researchForm.hidden = true;
+
+    questionCategory.textContent =
+        question.type === "awareness"
+            ? "General awareness"
+            : "True or False";
+
+    positiveBtn.textContent =
+        question.type === "awareness" ? "Yes" : "True";
+
+    negativeBtn.textContent =
+        question.type === "awareness" ? "No" : "False";
+
+    positiveBtn.disabled = false;
+    negativeBtn.disabled = false;
+
+    positiveBtn.className = "answer-btn";
+    negativeBtn.className = "answer-btn";
+    
     // Question 6: Show email registration directly
 
     if (question.type === "research") {
@@ -217,30 +239,6 @@ function showQuestion() {
 
         return;
     }
-
-    // Questions 1–5
-
-    answerButtons.hidden = false;
-    researchForm.hidden = true;
-
-    questionCategory.textContent =
-        question.type === "awareness"
-            ? "General awareness"
-            : "True or False";
-
-    positiveBtn.textContent =
-        question.type === "awareness" ? "Yes" : "True";
-
-    negativeBtn.textContent =
-        question.type === "awareness" ? "No" : "False";
-
-    positiveBtn.disabled = false;
-    negativeBtn.disabled = false;
-
-    positiveBtn.className = "answer-btn";
-    negativeBtn.className = "answer-btn";
-}
-
 
 // ==========================================
 // 7. PROCESS ANSWER
