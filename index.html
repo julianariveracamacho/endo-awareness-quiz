@@ -2,87 +2,115 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
     <title>Endo | Awareness Quiz</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<main>
-    <h1>endo.</h1>
-    <h2>How much do you know about endometriosis?</h2>
-    <p>5 questions · 1 minute</p>
+<main class="container">
 
-    <form id="quiz">
+    <header>
+        <div class="logo">endo.</div>
+        <span class="tag">AWARENESS QUIZ</span>
+    </header>
 
-        <fieldset>
-            <legend>1. Endometriosis only affects women
-                who still have their periods.</legend>
-            <label><input type="radio" name="q1"
-                value="true" required> True</label>
-            <label><input type="radio" name="q1"
-                value="false"> False</label>
-        </fieldset>
+    <section id="intro">
+        <h1>How much do you know about endometriosis?</h1>
 
-        <fieldset>
-            <legend>2. Endometriosis affects approximately
-                1 in 10 women of reproductive age.</legend>
-            <label><input type="radio" name="q2"
-                value="true" required> True</label>
-            <label><input type="radio" name="q2"
-                value="false"> False</label>
-        </fieldset>
+        <p class="subtitle">
+            5 questions · 1 minute · No sign-up
+        </p>
 
-        <fieldset>
-            <legend>3. Endometriosis can occur outside
-                the reproductive organs, including the lungs.</legend>
-            <label><input type="radio" name="q3"
-                value="true" required> True</label>
-            <label><input type="radio" name="q3"
-                value="false"> False</label>
-        </fieldset>
+        <p>
+            Challenge your knowledge and help us
+            raise awareness about endometriosis.
+        </p>
 
-        <fieldset>
-            <legend>4. Pregnancy permanently cures
-                endometriosis.</legend>
-            <label><input type="radio" name="q4"
-                value="true" required> True</label>
-            <label><input type="radio" name="q4"
-                value="false"> False</label>
-        </fieldset>
+        <p class="privacy">
+            Participation is voluntary. Your quiz answers
+            will be collected to evaluate awareness.
+            We do not ask for names or personal medical
+            histories.
+        </p>
 
-        <fieldset>
-            <legend>5. A normal ultrasound scan
-                rules out endometriosis.</legend>
-            <label><input type="radio" name="q5"
-                value="true" required> True</label>
-            <label><input type="radio" name="q5"
-                value="false"> False</label>
-        </fieldset>
+        <button id="start-btn" class="primary">
+            Start quiz
+        </button>
+    </section>
 
-        <p>Participation is voluntary. We collect quiz
-           answers to evaluate endometriosis awareness.
-           Please do not provide personal information.</p>
+    <section id="quiz" hidden>
 
-        <button type="submit">Submit answers</button>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
 
-    </form>
+        <div class="question-meta">
+            <span id="question-number"></span>
+            <span id="question-category"></span>
+        </div>
 
-    <div id="result"></div>
+        <h2 id="question-text"></h2>
 
-    <h3>Scientific sources</h3>
+        <div id="answer-buttons">
+            <button id="positive-btn"
+                    class="answer-btn"></button>
 
-    <a href="https://doi.org/10.1093/hropen/hoac009">
-        ESHRE Endometriosis Guideline (2022)
-    </a>
+            <button id="negative-btn"
+                    class="answer-btn"></button>
+        </div>
 
-    <br>
+        <div id="feedback" hidden>
+            <div id="feedback-status"></div>
 
-    <a href="https://www.who.int/news-room/fact-sheets/detail/endometriosis">
-        WHO – Endometriosis
-    </a>
+            <h3 id="correct-answer"></h3>
+
+            <p id="explanation"></p>
+
+            <a id="scientific-source"
+               target="_blank"
+               rel="noopener noreferrer"></a>
+        </div>
+
+        <button id="next-btn"
+                class="primary"
+                hidden>
+            Next question
+        </button>
+
+        <p id="error-message" role="alert"></p>
+
+    </section>
+
+    <section id="results" hidden>
+
+        <h1>Thank you for participating!</h1>
+
+        <p>Your endometriosis knowledge score</p>
+
+        <div id="final-score"></div>
+
+        <p>
+            Every conversation about endometriosis
+            helps raise awareness and challenge
+            misconceptions.
+        </p>
+
+        <button id="restart-btn" class="primary">
+            Restart quiz
+        </button>
+
+    </section>
+
+    <footer>
+        A science-based endometriosis awareness initiative
+    </footer>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
