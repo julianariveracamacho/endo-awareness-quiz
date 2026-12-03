@@ -508,7 +508,6 @@ async function finishQuiz(registerContact = false) {
         validateRegistration();
     }
 }
-
 // ==========================================
 // 11. BUTTON EVENT LISTENERS
 // ==========================================
