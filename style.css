@@ -243,4 +243,73 @@ footer {
     h2 {
         font-size: 23px;
     }
+
+    /* Research registration */
+
+#research-form {
+    margin-top: 20px;
+}
+
+.research-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+#research-form label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#research-email {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+
+    background: var(--light-lilac);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text);
+    font-size: 16px;
+}
+
+#research-email:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    font-size: 13px !important;
+    font-weight: normal !important;
+
+    cursor: pointer;
+}
+
+.consent-label input {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    accent-color: var(--primary);
+}
+
+#register-btn {
+    margin-top: 20px;
+}
+
+#register-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#research-form a {
+    color: var(--primary);
+    font-size: 13px;
+}
 }
