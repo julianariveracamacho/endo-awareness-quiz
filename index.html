@@ -55,30 +55,82 @@
             <span id="question-number"></span>
             <span id="question-category"></span>
         </div>
+        
 
         <h2 id="question-text"></h2>
+        
 
         <div id="answer-buttons">
-    
+            
             <button id="positive-btn"
                     class="answer-btn"></button>
-        
+
             <button id="negative-btn"
                     class="answer-btn"></button>
+        </div>     
         
-            <button id="maybe-btn"
-                    class="answer-btn" hidden>
-                Maybe
+        <!-- Optional research registration -->
+    
+        <div id="research-form" hidden>
+        
+            <p class="research-description">
+                Help us shape the future of endometriosis
+                diagnostics. Leave your email address if
+                you would like to be informed about
+                future research opportunities.
+            </p>
+        
+            <label for="research-email">
+                Email address (optional)
+            </label>
+        
+            <input
+                type="email"
+                id="research-email"
+                placeholder="your@email.com"
+                maxlength="254"
+                autocomplete="email"
+            >
+        
+            <label class="consent-label">
+        
+                <input type="checkbox" id="contact-consent">
+        
+                <span>
+                    I agree to be contacted by the Endo team
+                    about future endometriosis diagnostic studies.
+                </span>
+        
+            </label>
+        
+            <p class="privacy">
+                Providing your email is voluntary.
+                You may withdraw your consent at any time.
+                Registration does not constitute consent
+                to participate in a clinical study.
+            </p>
+        
+            <a href="privacy.html" target="_blank"
+               rel="noopener noreferrer">
+                Privacy notice
+            </a>
+        
+            <button id="register-btn"
+                    class="primary"
+                    disabled>
+                Register interest and finish quiz
             </button>
-        </div>
         
-        <p id="research-notice" class="privacy" hidden>
-            Your answer is non-binding and does not
-            constitute consent to participate in a
-            clinical study.
-        </p>
+            <button id="skip-btn"
+                    class="answer-btn">
+                Skip and see my results
+            </button>
+        
+        </div>
+                <!-- Scientific feedback -->
 
         <div id="feedback" hidden>
+
             <div id="feedback-status"></div>
 
             <h3 id="correct-answer"></h3>
@@ -88,13 +140,29 @@
             <a id="scientific-source"
                target="_blank"
                rel="noopener noreferrer"></a>
+
         </div>
+
+        <!-- Next question -->
 
         <button id="next-btn"
                 class="primary"
                 hidden>
             Next question
         </button>
+
+        <p id="error-message" role="alert"></p>
+
+    </section>
+
+        <button id="next-btn"
+                class="primary"
+                hidden>
+            
+            Next question
+        </button>
+
+        
 
         <p id="error-message" role="alert"></p>
 
