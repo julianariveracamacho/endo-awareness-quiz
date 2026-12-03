@@ -239,6 +239,7 @@ function showQuestion() {
 
         return;
     }
+}
 
 // ==========================================
 // 7. PROCESS ANSWER
