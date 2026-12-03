@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Endo | Awareness Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main>
+    <h1>endo.</h1>
+    <h2>How much do you know about endometriosis?</h2>
+    <p>5 questions · 1 minute</p>
+
+    <form id="quiz">
+
+        <fieldset>
+            <legend>1. Endometriosis only affects women
+                who still have their periods.</legend>
+            <label><input type="radio" name="q1"
+                value="true" required> True</label>
+            <label><input type="radio" name="q1"
+                value="false"> False</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. Endometriosis affects approximately
+                1 in 10 women of reproductive age.</legend>
+            <label><input type="radio" name="q2"
+                value="true" required> True</label>
+            <label><input type="radio" name="q2"
+                value="false"> False</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>3. Endometriosis can occur outside
+                the reproductive organs, including the lungs.</legend>
+            <label><input type="radio" name="q3"
+                value="true" required> True</label>
+            <label><input type="radio" name="q3"
+                value="false"> False</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>4. Pregnancy permanently cures
+                endometriosis.</legend>
+            <label><input type="radio" name="q4"
+                value="true" required> True</label>
+            <label><input type="radio" name="q4"
+                value="false"> False</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>5. A normal ultrasound scan
+                rules out endometriosis.</legend>
+            <label><input type="radio" name="q5"
+                value="true" required> True</label>
+            <label><input type="radio" name="q5"
+                value="false"> False</label>
+        </fieldset>
+
+        <p>Participation is voluntary. We collect quiz
+           answers to evaluate endometriosis awareness.
+           Please do not provide personal information.</p>
+
+        <button type="submit">Submit answers</button>
+
+    </form>
+
+    <div id="result"></div>
+
+    <h3>Scientific sources</h3>
+
+    <a href="https://doi.org/10.1093/hropen/hoac009">
+        ESHRE Endometriosis Guideline (2022)
+    </a>
+
+    <br>
+
+    <a href="https://www.who.int/news-room/fact-sheets/detail/endometriosis">
+        WHO – Endometriosis
+    </a>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
