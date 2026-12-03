@@ -27,3 +27,57 @@ async function submitQuiz(answers) {
 
     return true;
 }
+
+const correctAnswers = [
+    false, true, true, false, false
+];
+
+document.getElementById("quiz")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const form = event.target;
+        const button = form.querySelector("button");
+        const formData = new FormData(form);
+
+        const answers = [1, 2, 3, 4, 5].map(
+            i => formData.get("q" + i) === "true"
+        );
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+
+        try {
+            const success = await submitQuiz(answers);
+
+            if (!success) {
+                throw new Error("Submission failed");
+            }
+
+            const score = answers.filter(
+                (answer, i) => answer === correctAnswers[i]
+            ).length;
+
+            document.getElementById("result").innerHTML =
+                `<h2>Your score: ${score}/5</h2>
+                 <p>Correct answers:</p>
+                 <ol>
+                    <li>False</li>
+                    <li>True</li>
+                    <li>True</li>
+                    <li>False</li>
+                    <li>False</li>
+                 </ol>
+                 <p>Thank you for participating!</p>`;
+
+            form.hidden = true;
+
+        } catch (error) {
+            document.getElementById("result").textContent =
+                "Submission failed. Please try again.";
+
+            button.disabled = false;
+            button.textContent = "Submit answers";
+        }
+    });
