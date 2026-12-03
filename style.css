@@ -1,64 +1,246 @@
+:root {
+    --background: #f5f0ff;
+    --primary: #7955a8;
+    --primary-dark: #62428e;
+    --text: #392650;
+    --muted: #806d99;
+    --border: #d4c2ec;
+    --soft-lilac: #e6d9f7;
+    --light-lilac: #faf7ff;
+}
+
 * {
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #eedcfc;
-    color: #74488a;
-    margin: 0;
-    padding: 20px;
+[hidden] {
+    display: none !important;
 }
 
-main {
-    max-width: 600px;
-    margin: auto;
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 560px;
+    margin: 40px auto;
+    padding: 28px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 8px 40px rgba(121, 85, 168, 0.12);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--primary);
+    letter-spacing: -2px;
+}
+
+.tag {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
 }
 
 h1 {
-    font-size: 44px;
-    color: #543b87;
+    font-size: 30px;
+    line-height: 1.3;
 }
 
-fieldset {
-    background: white;
-    border: 1px solid #e8ccd9;
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 20px;
+h2 {
+    font-size: 25px;
+    line-height: 1.4;
+    margin: 30px 0;
 }
 
-legend {
-    font-weight: bold;
-    line-height: 1.5;
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
 }
 
-label {
-    display: block;
-    padding: 12px 0;
-    cursor: pointer;
+.privacy {
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--light-lilac);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 24px 0;
 }
+
+/* Progress bar */
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: var(--soft-lilac);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.4s ease;
+}
+
+/* Question information */
+
+.question-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+/* Buttons */
 
 button {
-    background: #543b87;
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary {
+    background: var(--primary);
     color: white;
     border: none;
-    padding: 16px;
-    width: 100%;
-    border-radius: 12px;
-    font-size: 18px;
-    cursor: pointer;
+}
+
+.primary:hover {
+    background: var(--primary-dark);
+}
+
+.answer-btn {
+    color: var(--primary);
+    background: white;
+    border: 2px solid var(--border);
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: var(--background);
+    border-color: var(--primary);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
 }
 
 button:disabled {
-    opacity: 0.6;
+    cursor: default;
+    opacity: 0.7;
 }
 
-#result {
-    margin-top: 20px;
+/* Correct and incorrect answers */
+
+.answer-btn.selected-correct {
+    background: #e6f5ed;
+    border-color: #36946b;
+    color: #26734f;
+}
+
+.answer-btn.selected-incorrect {
+    background: #fce8e8;
+    border-color: #c75050;
+    color: #a83232;
+}
+
+/* Scientific feedback */
+
+#feedback {
+    padding: 20px;
+    border-radius: 14px;
+    margin: 20px 0;
+    background: var(--light-lilac);
+}
+
+#feedback.correct {
+    background: #eaf7ef;
+}
+
+#feedback.incorrect {
+    background: #fff0f0;
+}
+
+#feedback-status {
     font-weight: bold;
+    font-size: 19px;
 }
 
-a {
-    color: #543b87;
+#feedback.correct #feedback-status {
+    color: #26734f;
+}
+
+#feedback.incorrect #feedback-status {
+    color: #a83232;
+}
+
+#scientific-source {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+#error-message {
+    color: #a83232;
+    font-size: 14px;
+}
+
+/* Final results */
+
+#results {
+    text-align: center;
+}
+
+#final-score {
+    font-size: 64px;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 20px 0;
+}
+
+footer {
+    color: var(--muted);
+    text-align: center;
+    margin-top: 35px;
+    font-size: 11px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        margin: 12px auto;
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
 }
