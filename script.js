@@ -75,9 +75,9 @@ const questions = [
         url: "https://www.who.int/news-room/fact-sheets/detail/endometriosis"
     },
     {
-    text: "Would you be interested in participating in a future study evaluating a new diagnostic test for endometriosis?",
-
-    type: "research"
+        text: "Interested in participating in future endometriosis diagnostic studies?",
+    
+        type: "research"
     }
 
 ];
@@ -90,42 +90,58 @@ const questions = [
 let currentQuestion = 0;
 let answers = [];
 let score = 0;
+
 let submitting = false;
+let quizSaved = false;
+let contactSaved = false;
 
 
 // ==========================================
 // 4. HTML ELEMENTS
 // ==========================================
 
+// ==========================================
+// 4. HTML ELEMENTS
+// ==========================================
+
+// Main sections
 const intro = document.getElementById("intro");
 const quiz = document.getElementById("quiz");
 const results = document.getElementById("results");
 
+// Navigation buttons
 const startBtn = document.getElementById("start-btn");
 const nextBtn = document.getElementById("next-btn");
 const restartBtn = document.getElementById("restart-btn");
 
+// Quiz answer buttons
+const answerButtons = document.getElementById("answer-buttons");
 const positiveBtn = document.getElementById("positive-btn");
 const negativeBtn = document.getElementById("negative-btn");
-const maybeBtn =
-    document.getElementById("maybe-btn");
 
-const researchNotice =
-    document.getElementById("research-notice");
+// Optional research registration
+const researchForm = document.getElementById("research-form");
+const researchEmail = document.getElementById("research-email");
+const contactConsent = document.getElementById("contact-consent");
+const registerBtn = document.getElementById("register-btn");
+const skipBtn = document.getElementById("skip-btn");
 
+// Question information
 const questionText = document.getElementById("question-text");
 const questionNumber = document.getElementById("question-number");
 const questionCategory = document.getElementById("question-category");
 
+// Progress bar
 const progressBar = document.getElementById("progress-bar");
 
+// Scientific feedback
 const feedback = document.getElementById("feedback");
 const feedbackStatus = document.getElementById("feedback-status");
-
 const correctAnswer = document.getElementById("correct-answer");
 const explanation = document.getElementById("explanation");
 const scientificSource = document.getElementById("scientific-source");
 
+// Final results and error handling
 const finalScore = document.getElementById("final-score");
 const errorMessage = document.getElementById("error-message");
 
@@ -139,7 +155,13 @@ function startQuiz() {
     currentQuestion = 0;
     answers = [];
     score = 0;
+
     submitting = false;
+    quizSaved = false;
+    contactSaved = false;
+
+    researchEmail.value = "";
+    contactConsent.checked = false;
 
     intro.hidden = true;
     results.hidden = true;
@@ -147,7 +169,6 @@ function startQuiz() {
 
     showQuestion();
 }
-
 
 // ==========================================
 // 6. DISPLAY QUESTION
@@ -162,13 +183,50 @@ function showQuestion() {
     questionNumber.textContent =
         `Question ${currentQuestion + 1} of ${questions.length}`;
 
+    progressBar.style.width =
+        `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+    feedback.hidden = true;
+    feedback.className = "";
+
+    nextBtn.hidden = true;
+    nextBtn.disabled = false;
+
+    errorMessage.textContent = "";
+
+    // Question 6: Show email registration directly
+
+    if (question.type === "research") {
+
+        questionCategory.textContent = "Future research";
+
+        answerButtons.hidden = true;
+        researchForm.hidden = false;
+
+        researchEmail.disabled = false;
+        contactConsent.disabled = false;
+        skipBtn.disabled = false;
+
+        registerBtn.textContent =
+            "Register interest and finish quiz";
+
+        skipBtn.textContent =
+            "Skip and see my results";
+
+        validateRegistration();
+
+        return;
+    }
+
+    // Questions 1–5
+
+    answerButtons.hidden = false;
+    researchForm.hidden = true;
+
     questionCategory.textContent =
         question.type === "awareness"
             ? "General awareness"
             : "True or False";
-
-    progressBar.style.width =
-        `${((currentQuestion + 1) / questions.length) * 100}%`;
 
     positiveBtn.textContent =
         question.type === "awareness" ? "Yes" : "True";
@@ -181,14 +239,6 @@ function showQuestion() {
 
     positiveBtn.className = "answer-btn";
     negativeBtn.className = "answer-btn";
-
-    feedback.className = "";
-    feedback.hidden = true;
-
-    nextBtn.hidden = true;
-    nextBtn.disabled = false;
-
-    errorMessage.textContent = "";
 }
 
 
@@ -198,24 +248,30 @@ function showQuestion() {
 
 function selectAnswer(answer) {
 
-    // Prevent answering the same question twice
     if (answers.length > currentQuestion) {
         return;
     }
 
     const question = questions[currentQuestion];
 
+    if (question.type === "research") {
+        return;
+    }
+
     answers.push(answer);
 
-    // Awareness questions have no correct answer
+    // General awareness questions
+
     if (question.type === "awareness") {
 
         currentQuestion++;
         showQuestion();
+
         return;
     }
 
-    // Knowledge questions
+    // Scientific knowledge questions
+
     positiveBtn.disabled = true;
     negativeBtn.disabled = true;
 
@@ -247,27 +303,30 @@ function selectAnswer(answer) {
 
     explanation.textContent = question.explanation;
 
-    scientificSource.textContent =
-        question.source;
-
+    scientificSource.textContent = question.source;
     scientificSource.href = question.url;
 
     feedback.hidden = false;
 
     nextBtn.hidden = false;
-
-    nextBtn.textContent =
-        currentQuestion === questions.length - 1
-            ? "See my results"
-            : "Next question";
+    nextBtn.textContent = "Next question";
 }
-
 
 // ==========================================
 // 8. SAVE ANSWERS TO SUPABASE
 // ==========================================
 
 async function saveResponses() {
+
+    // Avoid saving the quiz twice during a retry
+
+    if (quizSaved) {
+        return;
+    }
+
+    if (answers.length !== 5) {
+        throw new Error("Incomplete quiz");
+    }
 
     const { error } = await db
         .from("quiz_responses_v2")
@@ -284,14 +343,67 @@ async function saveResponses() {
     if (error) {
         throw error;
     }
+
+    quizSaved = true;
 }
-
-
 // ==========================================
 // 9. NEXT QUESTION OR SUBMIT
 // ==========================================
 
-async function nextQuestion() {
+function validateRegistration() {
+
+    const email = researchEmail.value.trim();
+
+    const validEmail =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        && email.length <= 254;
+
+    registerBtn.disabled =
+        !validEmail ||
+        !contactConsent.checked ||
+        submitting;
+}
+// ==========================================
+// 10. Contact Question
+// ==========================================
+
+async function saveResearchContact() {
+
+    if (contactSaved) {
+        return;
+    }
+
+    const email = researchEmail.value.trim();
+
+    if (
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        email.length > 254 ||
+        !contactConsent.checked
+    ) {
+        throw new Error("Invalid email or missing consent");
+    }
+
+    const { error } = await db
+        .from("research_contacts")
+        .insert({
+
+            email: email,
+            consent: true
+
+        });
+
+    if (error) {
+        throw error;
+    }
+
+    contactSaved = true;
+}
+
+// ==========================================
+// 11. Next Question
+// ==========================================
+
+function nextQuestion() {
 
     if (submitting) {
         return;
@@ -305,39 +417,8 @@ async function nextQuestion() {
 
         currentQuestion++;
         showQuestion();
-        return;
-    }
-
-    submitting = true;
-
-    nextBtn.disabled = true;
-    nextBtn.textContent = "Saving responses...";
-
-    errorMessage.textContent = "";
-
-    try {
-
-        await saveResponses();
-
-        showResults();
-
-    } catch (error) {
-
-        console.error("Supabase error:", error);
-
-        errorMessage.textContent =
-            "Your responses could not be saved. Please try again.";
-
-        nextBtn.disabled = false;
-        nextBtn.textContent = "Try again";
-
-    } finally {
-
-        submitting = false;
-
     }
 }
-
 
 // ==========================================
 // 10. DISPLAY FINAL RESULTS
@@ -351,7 +432,83 @@ function showResults() {
     finalScore.textContent = `${score}/3`;
 
 }
+// ==========================================
+// 10. Final submition
+// ==========================================
+async function finishQuiz(registerContact = false) {
 
+    if (submitting) {
+        return;
+    }
+
+    if (registerContact && registerBtn.disabled) {
+        return;
+    }
+
+    submitting = true;
+
+    registerBtn.disabled = true;
+    skipBtn.disabled = true;
+    researchEmail.disabled = true;
+    contactConsent.disabled = true;
+
+    errorMessage.textContent = "";
+
+    if (registerContact) {
+        registerBtn.textContent = "Registering...";
+    } else {
+        skipBtn.textContent = "Saving responses...";
+    }
+
+    try {
+
+        // Always save questionnaire responses
+
+        await saveResponses();
+
+        // Save contact details only when requested
+
+        if (registerContact) {
+            await saveResearchContact();
+        }
+
+        researchEmail.value = "";
+        contactConsent.checked = false;
+
+        showResults();
+
+    } catch (error) {
+
+        console.error("Submission error:", error);
+
+        if (quizSaved && registerContact) {
+
+            errorMessage.textContent =
+                "Your quiz answers were saved, but your email registration failed. Please try again or skip registration.";
+
+        } else {
+
+            errorMessage.textContent =
+                "Your responses could not be saved. Please try again.";
+        }
+
+    } finally {
+
+        submitting = false;
+
+        researchEmail.disabled = false;
+        contactConsent.disabled = false;
+        skipBtn.disabled = false;
+
+        registerBtn.textContent =
+            "Register interest and finish quiz";
+
+        skipBtn.textContent =
+            "Skip and see my results";
+
+        validateRegistration();
+    }
+}
 
 // ==========================================
 // 11. BUTTON EVENT LISTENERS
@@ -369,7 +526,27 @@ negativeBtn.addEventListener("click", function() {
 
 nextBtn.addEventListener("click", nextQuestion);
 
+researchEmail.addEventListener(
+    "input",
+    validateRegistration
+);
+
+contactConsent.addEventListener(
+    "change",
+    validateRegistration
+);
+
+registerBtn.addEventListener("click", function() {
+    finishQuiz(true);
+});
+
+skipBtn.addEventListener("click", function() {
+    finishQuiz(false);
+});
+
 restartBtn.addEventListener("click", function() {
+
     results.hidden = true;
     intro.hidden = false;
+
 });
