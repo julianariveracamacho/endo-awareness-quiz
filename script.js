@@ -73,6 +73,11 @@ const questions = [
         source: "World Health Organization (2025) – Endometriosis",
 
         url: "https://www.who.int/news-room/fact-sheets/detail/endometriosis"
+    },
+    {
+    text: "Would you be interested in participating in a future study evaluating a new diagnostic test for endometriosis?",
+
+    type: "research"
     }
 
 ];
