@@ -107,6 +107,11 @@ const restartBtn = document.getElementById("restart-btn");
 
 const positiveBtn = document.getElementById("positive-btn");
 const negativeBtn = document.getElementById("negative-btn");
+const maybeBtn =
+    document.getElementById("maybe-btn");
+
+const researchNotice =
+    document.getElementById("research-notice");
 
 const questionText = document.getElementById("question-text");
 const questionNumber = document.getElementById("question-number");
